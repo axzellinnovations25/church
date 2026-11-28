@@ -14,13 +14,13 @@ export default function DiocesePage() {
             icon: 'PL',
             title: 'Pastoral Leadership',
             content: 'Learn more about Bishop Peter Brignall, Canon Nicholas Enzama, the Cathedral deacons, and the pastoral mission serving communities across North Wales.',
-            link: '/about'
+            link: '/about#leadership'
         },
         {
             icon: 'CE',
             title: 'Catholic Education',
             content: 'St Marys Catholic Primary School and St Josephs Catholic and Anglican High School are part of the wider faith life of the diocese.',
-            link: '/links'
+            link: '/schools'
         },
         {
             icon: 'SG',
@@ -111,7 +111,7 @@ export default function DiocesePage() {
                 title="Stay Connected with the Diocese"
                 description="For more detailed information, diocesan news, and key parish updates, please explore the Cathedral website or contact the parish office."
                 buttons={[
-                    { text: 'Visit Diocese Website', link: 'https://www.wrexhamdiocese.org.uk/', primary: true },
+                    { text: 'Visit Diocese Website', link: 'https://www.rcdwxm.org.uk/', primary: true },
                     { text: 'Contact Parish Office', link: '/contact', primary: false }
                 ]}
             />

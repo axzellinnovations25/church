@@ -5,6 +5,9 @@ import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import MassTimesPage from './pages/MassTimesPage'
 import ContactPage from './pages/ContactPage'
+import CathedralVisitsPage from './pages/CathedralVisitsPage'
+import FuneralsPage from './pages/FuneralsPage'
+import SiteSearchPage from './pages/SiteSearchPage'
 import DonatePage from './pages/DonatePage'
 import OurParishPage from './pages/OurParishPage'
 import ParishCouncilPage from './pages/ParishCouncilPage'
@@ -61,7 +64,7 @@ function App() {
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/mass-times" element={<MassTimesPage />} />
+          <Route path="/mass-times" element={<MassTimesPage title="Mass Times" />} />
           <Route path="/mass-sacraments" element={<MassTimesPage />} />
           <Route path="/baptism" element={<BaptismPage />} />
           <Route path="/first-holy-communion" element={<FirstHolyCommunionPage />} />
@@ -71,6 +74,9 @@ function App() {
           <Route path="/becoming-catholic" element={<BecomingCatholicPage />} />
           <Route path="/prayer-devotions" element={<PrayerDevotionsPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/cathedral-visits" element={<CathedralVisitsPage />} />
+          <Route path="/funerals" element={<FuneralsPage />} />
+          <Route path="/search" element={<SiteSearchPage />} />
           <Route path="/registration" element={<RegistrationPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />

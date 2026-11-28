@@ -8,18 +8,19 @@ const categories = [
         title: 'Diocese & Local',
         icon: 'DL',
         links: [
-            { title: 'Diocese of Wrexham', desc: 'Official website for the Catholic Diocese of Wrexham.', url: 'https://www.wrexhamdiocese.org.uk/' },
-            { title: 'North East Wales Multicultural Hub', desc: 'A community link referenced in the PPC Community Group material.', url: 'https://newmh.org.uk/' },
-            { title: 'Churches Together', desc: 'Part of the community involvement links referenced in the parish material.', url: 'https://www.ctbi.org.uk/' },
+            { title: 'Diocese of Wrexham', desc: 'Official website for the Catholic Diocese of Wrexham.', url: 'https://www.rcdwxm.org.uk/' },
+            { title: 'North East Wales Multicultural Hub', desc: 'Promotes inclusion and brings people from different cultures together across North East Wales.', url: 'https://newmh.org.uk/' },
+            { title: 'Together Creating Communities', desc: 'Community organising and leadership across North East Wales.', url: 'https://tcc-wales.org.uk/' },
+            { title: 'Churches Together', desc: 'Supports cooperation among Christian churches in Britain and Ireland.', url: 'https://www.ctbi.org.uk/' },
         ],
     },
     {
         title: 'Schools',
         icon: 'SC',
         links: [
-            { title: "St Mary's Catholic Primary School", desc: "Please follow the school's own instructions regarding admissions procedures.", url: 'https://stmarys-wrexham.co.uk' },
+            { title: "St Mary's Catholic Primary School", desc: "Please follow the school's own instructions regarding admissions procedures.", url: 'https://stmarys-wxm.co.uk/' },
             { title: "St Joseph's Catholic and Anglican High School", desc: 'School information and admissions guidance.', url: 'https://stjosephs.wales' },
-            { title: 'Schools Links Page', desc: 'A summary of school-related information on this website.', url: '/schools' },
+            { title: 'School Links', desc: 'Contact details and admissions links for parish schools.', url: '/schools' },
         ],
     },
     {
@@ -33,6 +34,7 @@ const categories = [
         ],
     },
     {
+        id: 'charities',
         title: 'Charities & Organisations',
         icon: 'CO',
         links: [
@@ -70,7 +72,7 @@ export default function UsefulLinksPage() {
                             />
                             <h2 className="links-feature-title">Diocese of Wrexham</h2>
                             <p className="links-feature-desc">Access diocesan news, pastoral letters, pilgrimages, and official information from the Diocese of Wrexham.</p>
-                            <a href="https://www.wrexhamdiocese.org.uk/" target="_blank" rel="noopener noreferrer" className="links-feature-btn">View Links →</a>
+                            <a href="https://www.rcdwxm.org.uk/" target="_blank" rel="noopener noreferrer" className="links-feature-btn">Visit the Diocese Website →</a>
                         </div>
                         <div className="links-feature-card" style={{ background: 'var(--navy-light)' }}>
                             <div className="links-feature-icon">SF</div>
@@ -82,7 +84,7 @@ export default function UsefulLinksPage() {
 
                     <div className="links-categories-container">
                         {categories.map((cat) => (
-                            <div key={cat.title} className="links-category-card">
+                            <div key={cat.title} id={cat.id} className="links-category-card">
                                 <h2 className="links-category-title">
                                     <span style={{ fontSize: '1.2em' }}>{cat.icon}</span>
                                     {cat.title}

@@ -37,10 +37,10 @@ export default function ParishGroupsPage() {
   return (
     <div className="parish-page parish-groups-page">
       <ParishHero
-        title="Community"
+        title="Parish Groups"
         subtitle="Pray, learn, serve, and build friendships through parish life"
         image="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1600"
-        breadcrumb="Community"
+        breadcrumb="Parish Groups"
       />
 
       <ParishIntro

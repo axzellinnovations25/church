@@ -43,33 +43,30 @@ export default function Footer() {
                     </ul>
                 </div>
 
-                {/* Col 3: Parish Life */}
                 <div className="footer-col">
-                    <h4 className="footer-heading">Parish Life</h4>
+                    <h4 className="footer-heading">Parish Links</h4>
                     <ul className="footer-links-list">
                         <li><Link to="/newsletter">Weekly Newsletter</Link></li>
-                        <li><Link to="/events">Events Calendar</Link></li>
-                        <li><Link to="/news">News & Announcements</Link></li>
-                        <li><Link to="/parish">Our Parish</Link></li>
-                        <li><Link to="/prayer-devotions">Prayer & Devotions</Link></li>
+                        <li><Link to="/registration">Parish Registration</Link></li>
+                        <li><Link to="/news-events">News &amp; Events</Link></li>
+                        <li><Link to="/building-project">Building Project Updates</Link></li>
+                        <li><Link to="/parish-groups">Parish Groups</Link></li>
+                        <li><Link to="/cathedral-hire">Cathedral Hire</Link></li>
+                        <li><Link to="/parking">Parking</Link></li>
+                        <li><Link to="/safeguarding">Policies &amp; Safeguarding</Link></li>
+                        <li><Link to="/contact">Contact Us</Link></li>
                     </ul>
                 </div>
 
-                {/* Col 4: Quick Links */}
                 <div className="footer-col">
-                    <h4 className="footer-heading">Quick Links</h4>
+                    <h4 className="footer-heading">Useful Links</h4>
                     <ul className="footer-links-list">
-                        <li><Link to="/registration">Parish Registration</Link></li>
-                        <li><Link to="/safeguarding">Safeguarding</Link></li>
-                        <li><Link to="/schools">Schools Links</Link></li>
-                        <li><Link to="/contact">Contact Us</Link></li>
-                        <li><a href="https://www.wrexhamdiocese.org.uk/" target="_blank" rel="noopener noreferrer">Diocese of Wrexham</a></li>
+                        <li><Link to="/diocese">Diocese of Wrexham</Link></li>
+                        <li><Link to="/schools">School Links</Link></li>
+                        <li><Link to="/links#charities">Charities &amp; Organisations</Link></li>
+                        <li><a href="https://www.facebook.com/wrexhamcathedral/" target="_blank" rel="noopener noreferrer">Cathedral Facebook</a></li>
+                        <li><a href="https://www.instagram.com/dioceseofwrexham/" target="_blank" rel="noopener noreferrer">Diocese Instagram</a></li>
                     </ul>
-                    <div className="footer-social">
-                        <a href="https://www.facebook.com/wrexhamcathedral/" target="_blank" rel="noopener noreferrer" aria-label="St Mary's Cathedral on Facebook" className="social-link">f</a>
-                        <a href="https://www.instagram.com/dioceseofwrexham/" target="_blank" rel="noopener noreferrer" aria-label="Diocese of Wrexham on Instagram" className="social-link">IG</a>
-                        <a href="mailto:secretarywrexhamcathedral@rcdwxm.org.uk" aria-label="Email" className="social-link">✉</a>
-                    </div>
                 </div>
             </div>
 

@@ -100,11 +100,9 @@
     text-decoration-color: currentColor;
 }
 
-.school-guidance {
-    margin: 20px 0 0;
-    color: var(--text-mid);
-    font-size: 0.9rem;
-    line-height: 1.6;
+.school-contact-row a[href^="tel:"] {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 760px) {

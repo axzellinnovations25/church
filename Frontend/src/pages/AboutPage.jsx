@@ -4,6 +4,10 @@ import Section from '../components/ui/Section'
 import PhotoGallery from '../components/PhotoGallery'
 import { galleryImages } from '../lib/galleryImages'
 import { siteImageUrl } from '../lib/siteImages'
+import { Link } from 'react-router-dom'
+import michaelSchoonjansPhoto from '../assets/deacon-michael-schoonjans.jpg'
+import steveDaviesPhoto from '../assets/deacon-steve-davies.jpg'
+import richardGwynWindow from '../assets/st-richard-gwyn-window.png'
 import './AboutPage.css'
 
 const values = [
@@ -16,8 +20,23 @@ const values = [
 const staff = [
     { role: 'Bishop of Wrexham', name: 'Bishop Peter Brignall', title: 'Diocesan Bishop', bio: 'Episcopal leadership for Catholic communities across North Wales.', image: siteImageUrl('leadership/bishop-peter-brignall.jpg') },
     { role: 'Cathedral Dean', name: 'Canon Nicholas Enzama', title: 'Cathedral Dean and Parish Priest', bio: 'Pastoral leadership for the Cathedral parish and Coedpoeth from 13 October 2026.', image: siteImageUrl('leadership/fr-nicolas-enzama.jpg') },
-    { role: 'Permanent Deacon', name: 'Deacon Michael Schoonjans', title: 'Serving the Cathedral parish and Coedpoeth', bio: 'Supporting liturgy, pastoral care, and parish outreach.', initials: 'MS' },
-    { role: 'Permanent Deacon', name: 'Deacon Steve Davies', title: 'Serving the Cathedral parish and Coedpoeth', bio: 'Supporting liturgy, pastoral care, and parish outreach.', initials: 'SD' },
+    { role: 'Permanent Deacon', name: 'Deacon Michael Schoonjans', title: 'Serving the Cathedral parish and Coedpoeth', bio: 'Supporting liturgy, pastoral care, and parish outreach.', image: michaelSchoonjansPhoto, photoCredit: 'https://wrexhamglyndwrchaplains.wordpress.com/meet-the-team/' },
+    { role: 'Permanent Deacon', name: 'Deacon Steve Davies', title: 'Serving the Cathedral parish and Coedpoeth', bio: 'Supporting liturgy, pastoral care, and parish outreach.', image: steveDaviesPhoto, imagePosition: 'center 22%' },
+]
+
+const artworkImages = [
+    {
+        src: richardGwynWindow,
+        title: 'Saint Richard Gwyn Stained Glass Window',
+        caption: 'A window depicting Saint Richard Gwyn, made by students from Wrexham Art College.',
+    },
+    ...galleryImages.filter(image => [
+        'Pieta Statue',
+        'Stained Glass Panel',
+        'Saint Richard Gwyn Artwork',
+        'Icon of Our Lady of Częstochowa',
+        'Santo Niño de Cebu',
+    ].includes(image.title)),
 ]
 
 const historyTimeline = [
@@ -41,23 +60,30 @@ const historyTimeline = [
         title: 'From Pro-cathedral to Cathedral',
         content: 'The church became the pro-cathedral in 1907 and was raised to cathedral status in 1987 with the creation of the Diocese of Wrexham.',
     },
+    {
+        date: '1991',
+        title: 'Holy Family Church Opens in Coedpoeth',
+        content: 'Bishop James Hannigan dedicated the Church of the Holy Family in Coedpoeth. The church has been shared with the local Salvation Army community since 2004.',
+    },
 ]
 
 export default function AboutPage() {
     return (
         <div className="about-page">
             <PageHero
-                title="About St Mary's Cathedral"
+                title="Parish Life"
                 subtitle="Mother church of the Diocese of Wrexham and home to a welcoming parish community"
             />
 
             <div className="about-subnav">
                 <Container>
                     <a href="#welcome">Welcome</a>
-                    <a href="#leadership">Leadership</a>
-                    <a href="#history">History</a>
-                    <a href="#artefacts">Art</a>
-                    <a href="#values">Values</a>
+                    <a href="#leadership">Cathedral Leadership</a>
+                    <a href="#people">People of the Cathedral</a>
+                    <a href="#history">History of the Cathedral</a>
+                    <a href="#artefacts">Art and Artefacts</a>
+                    <a href="#richard-gwyn">Saint Richard Gwyn</a>
+                    <a href="#values">Our Values</a>
                     <a href="#mission">Mission</a>
                 </Container>
             </div>
@@ -89,16 +115,15 @@ export default function AboutPage() {
                         {staff.map((person) => (
                             <div key={person.name} className="card staff-card">
                                 <div className="staff-avatar">
-                                    {person.image ? (
-                                        <img src={person.image} alt={person.name} loading="lazy" />
-                                    ) : (
-                                        <span className="staff-initials" aria-hidden="true">{person.initials}</span>
-                                    )}
+                                    <img src={person.image} alt={person.name} loading="lazy" style={{ objectPosition: person.imagePosition }} />
                                 </div>
                                 <h3 className="staff-role">{person.role}</h3>
                                 <p className="staff-name">{person.name}</p>
                                 <p className="staff-title">{person.title}</p>
                                 {person.bio ? <p className="staff-bio">{person.bio}</p> : null}
+                                {person.photoCredit && (
+                                    <small><a href={person.photoCredit}>Photo from Glyndŵr Chaplaincy</a></small>
+                                )}
                             </div>
                         ))}
                     </div>
@@ -127,13 +152,13 @@ export default function AboutPage() {
                             </article>
                         </div>
                     </div>
-                    <div className="content-card cathedral-people-card">
+                    <div id="people" className="content-card cathedral-people-card">
                         <h3>People of the Cathedral</h3>
                         <p>
-                            The Cathedral is much more than a building. It is a community of clergy, deacons, religious sisters, families, schools, parish groups, volunteers and visitors who bring faith to life through worship, welcome and service.
+                            Long-standing parishioners and people who have recently made Wrexham their home worship together at the Cathedral and in Coedpoeth. Local schools take part in parish worship, and parishioners bring their own traditions and devotions to its life.
                         </p>
                         <p>
-                            Generations of local families worship alongside people who have made Wrexham their home from Poland, Italy, the Philippines and many other places. Readers, altar servers, musicians, catechists, extraordinary ministers, the SVP, hospitality teams, cleaners, gardeners and many others each contribute to the life and mission of the parish.
+                            Volunteers welcome visitors, prepare children for the sacraments, care for the buildings and grounds, and support people who are sick or housebound. Explore our <Link to="/parish-groups">parish groups and ministries</Link> to find a way to take part.
                         </p>
                     </div>
                 </Container>
@@ -142,6 +167,7 @@ export default function AboutPage() {
             <Section id="history">
                 <Container>
                     <h2 className="section-title">History of the Cathedral</h2>
+                    <p className="section-subtitle">The Grade II listed Cathedral was built in the Decorated Gothic style. A cloister and side chapel were added in the mid-20th century as the congregation grew.</p>
                     <ol className="about-timeline">
                         {historyTimeline.map((item) => (
                             <li key={item.date} className="about-timeline-item">
@@ -164,15 +190,7 @@ export default function AboutPage() {
                 <Container>
                     <h2 className="section-title">Art and Artefacts</h2>
                     <div className="about-gallery">
-                        <PhotoGallery images={galleryImages.filter((img) => (
-                            [
-                                'Pieta Statue',
-                                'Stained Glass Panel',
-                                'Saint Richard Gwyn Artwork',
-                                'Icon of Our Lady of Częstochowa',
-                                'Santo Nino Display',
-                            ].includes(img.title)
-                        ))} />
+                        <PhotoGallery images={artworkImages} />
                     </div>
                     <div className="content-grid" style={{ marginTop: '40px' }}>
                         <div className="content-card">
@@ -184,7 +202,7 @@ export default function AboutPage() {
                         <div className="content-card">
                             <h3>Memorials And Sacred Objects</h3>
                             <p>
-                                Highlights include the tomb of Ellen Thompson, a relic shrine of Saint Richard Gwyn, a memorial to Flight Lieutenant David Lord VC, the Polish icon of Our Lady of Częstochowa, a statue of Santo Niño, and the baptismal font.
+                                Highlights include the tomb of Ellen Thompson, a relic shrine of Saint Richard Gwyn, a memorial to Flight Lieutenant David Lord VC, the Polish icon of Our Lady of Częstochowa, and the baptismal font. The statue of Santo Niño de Cebu is especially dear to the Filipino community.
                             </p>
                         </div>
                     </div>
@@ -194,7 +212,7 @@ export default function AboutPage() {
                 </Container>
             </Section>
 
-            <Section>
+            <Section id="richard-gwyn">
                 <Container>
                     <h2 className="section-title">Saint Richard Gwyn</h2>
                     <div className="content-card" style={{ marginTop: '40px' }}>

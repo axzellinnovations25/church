@@ -4,8 +4,8 @@ import './SchoolsPage.css'
 const schools = [
     {
         title: "St Mary's Catholic Primary School",
-        website: 'https://stmarys-wrexham.co.uk',
-        websiteLabel: 'stmarys-wrexham.co.uk',
+        website: 'https://stmarys-wxm.co.uk/',
+        websiteLabel: 'stmarys-wxm.co.uk',
         phone: '01978 352406',
         phoneHref: 'tel:01978352406',
     },
@@ -21,7 +21,7 @@ const schools = [
 export default function SchoolsPage() {
     return (
         <div className="schools-page">
-            <PageHero title="Schools Links" subtitle="Parish-linked Catholic schools and admissions guidance" centered={true} />
+            <PageHero title="School Links" subtitle="Parish-linked Catholic schools and admissions guidance" centered={true} />
             <section className="section">
                 <div className="container schools-content">
                     <div className="schools-note">
@@ -46,7 +46,6 @@ export default function SchoolsPage() {
                                         </dd>
                                     </div>
                                 </dl>
-                                <p className="school-guidance">Visit the school website for admissions procedures and current guidance.</p>
                             </article>
                         ))}
                     </div>

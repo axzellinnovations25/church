@@ -5,10 +5,11 @@ import PageHero from '../components/PageHero'
 import { publicQueries } from '../lib/publicData'
 import './MassTimesPage.css'
 
-const confirmedSundayMasses = [
+const regularMassTimes = [
     { id: 'cathedral-sunday-1030', day: 'Sunday', start_time: '10.30am', location: "St Mary's Cathedral" },
     { id: 'cathedral-sunday-1900', day: 'Sunday', start_time: '7.00pm', location: "St Mary's Cathedral" },
     { id: 'coedpoeth-sunday-0900', day: 'Sunday', start_time: '9.00am', location: 'Holy Family Church, Coedpoeth' },
+    { id: 'coedpoeth-wednesday-1800', day: 'Wednesday', start_time: '6.00pm', location: 'Holy Family Church, Coedpoeth' },
 ]
 
 const sacramentCards = [
@@ -22,39 +23,28 @@ const sacramentCards = [
 
 const prayerSchedule = [
     { title: 'Ignatian Prayer Group', schedule: 'Fortnightly during term time, 7.00pm to 8.30pm', description: 'Praying with the Sunday Mass readings in person or online.' },
-    { title: 'Rosary', schedule: 'Fridays at 6.00pm in Malayali and Saturdays after 9.00am Mass', description: 'All are welcome to join this regular parish devotion.' },
+    { title: 'Rosary', schedule: 'Fridays at 6.00pm in Malayalam and Saturdays after 9.00am Mass', description: 'All are welcome to join this regular parish devotion.' },
     { title: 'Exposition and Rosary', schedule: 'Every second Friday, 4.00pm to 5.45pm', description: 'Prayer and reflection before the Blessed Sacrament.' },
     { title: 'Stations of the Cross', schedule: 'During Lent at the Cathedral and Coedpoeth', description: 'See the weekly newsletter for published seasonal times.' },
 ]
 
-export default function MassTimesPage() {
+export default function MassTimesPage({ title = 'Mass & Sacraments' }) {
     const { data: massTimes = [] } = useQuery(publicQueries.massTimes)
     const [locationFilter, setLocationFilter] = useState('cathedral')
 
-    const publishedMassTimes = massTimes.length ? massTimes : confirmedSundayMasses
-    const normalized = publishedMassTimes
-        .map(item => ({
-            ...item,
-            location: item.location || "St Mary's Cathedral",
-            day: item.day || 'Day',
-            start_time: item.start_time || '',
-        }))
-
-    const filtered = normalized.filter(item => {
-        if (locationFilter === 'all') {
-            return true
-        }
-
-        const isCoedpoeth = /coedpoeth/i.test(item.location) || /holy family/i.test(item.location)
-
+    const matchesLocation = ({ location }) => {
+        const isCoedpoeth = /coedpoeth|holy family/i.test(location || '')
         return locationFilter === 'coedpoeth' ? isCoedpoeth : !isCoedpoeth
-    })
+    }
+    const publishedTimes = massTimes.filter(matchesLocation)
+    const schedule = publishedTimes.length ? publishedTimes : regularMassTimes.filter(matchesLocation)
 
-    const groupedByLocationThenDay = filtered.reduce((acc, item) => {
-        const locationKey = item.location
+    const groupedByLocationThenDay = schedule.reduce((acc, item) => {
+        const locationKey = item.location || "St Mary's Cathedral"
         const locationGroup = acc[locationKey] || {}
-        const times = locationGroup[item.day] || []
-        locationGroup[item.day] = [...times, item.start_time].filter(Boolean)
+        const day = item.day || 'Day'
+        const times = locationGroup[day] || []
+        locationGroup[day] = [...times, item.start_time].filter(Boolean)
         acc[locationKey] = locationGroup
         return acc
     }, {})
@@ -62,21 +52,21 @@ export default function MassTimesPage() {
     return (
         <div className="mass-sac-page">
             <PageHero
-                title="Mass & Sacraments"
+                title={title}
                 subtitle="Regular worship, confession, sacramental preparation, and prayer at St Mary's Cathedral"
                 centered={true}
             />
 
             <div className="container">
-                <section className="section">
-                    <h2 className="section-title">Mass Times</h2>
-                    <p className="section-subtitle">Please check the weekly newsletter for weekday updates and seasonal notices</p>
+                <section className="section mass-schedule-section">
+                    <h2 className="section-title">Regular Mass Schedule</h2>
+                    <p className="section-subtitle">See the <Link to="/newsletter">weekly newsletter</Link> for midweek Mass times at the Cathedral.</p>
 
-                    <div className="mt-filter-bar" role="tablist" aria-label="Filter mass times by location">
-                        <button type="button" className={`mt-filter-tab ${locationFilter === 'cathedral' ? 'active' : ''}`} onClick={() => setLocationFilter('cathedral')}>
+                    <div className="mt-filter-bar" role="group" aria-label="Filter Mass times by location">
+                        <button type="button" aria-pressed={locationFilter === 'cathedral'} className={`mt-filter-tab ${locationFilter === 'cathedral' ? 'active' : ''}`} onClick={() => setLocationFilter('cathedral')}>
                             Cathedral
                         </button>
-                        <button type="button" className={`mt-filter-tab ${locationFilter === 'coedpoeth' ? 'active' : ''}`} onClick={() => setLocationFilter('coedpoeth')}>
+                        <button type="button" aria-pressed={locationFilter === 'coedpoeth'} className={`mt-filter-tab ${locationFilter === 'coedpoeth' ? 'active' : ''}`} onClick={() => setLocationFilter('coedpoeth')}>
                             Coedpoeth
                         </button>
                     </div>
@@ -110,16 +100,13 @@ export default function MassTimesPage() {
                     </div>
 
                     <div className="contact-strip" style={{ marginTop: '32px' }}>
-                        <h3 style={{ marginBottom: '12px', fontFamily: 'Playfair Display, serif' }}>Confession Times</h3>
+                        <h3 style={{ marginBottom: '12px', fontFamily: 'Playfair Display, serif' }}>Please notice</h3>
                         <p style={{ color: 'var(--white)', margin: 0 }}>
-                            Confession times and seasonal services can change. Please see the <Link to="/newsletter" style={{ color: 'var(--white)', textDecoration: 'underline', fontWeight: 800 }}>latest weekly newsletter</Link> for the current schedule.
+                            Mass and Confession times may change. See the <Link to="/newsletter">latest weekly newsletter</Link> for the current schedule.
                         </p>
-                    </div>
-
-                    <div className="text-center mt-48 newsletter-cta">
-                        <Link to="/newsletter" className="newsletter-link-full">
-                            See the weekly newsletter for the latest liturgical schedule and parish notices <span>&rarr;</span>
-                        </Link>
+                        <p style={{ color: 'var(--white)', margin: '12px 0 0' }}>
+                            During building work, check the newsletter for changes to service locations or access before travelling. See <Link to="/building-project">building project updates</Link> for project news.
+                        </p>
                     </div>
                 </section>
 
@@ -146,7 +133,7 @@ export default function MassTimesPage() {
                             <div className="info-banner-content">
                                 <h3>Other Sacramental Support</h3>
                                 <p>
-                                    Funerals, the Sacrament of the Sick, home Communion visits, vocations, and diaconate enquiries should begin with the parish office or clergy team.
+                                    For help <Link to="/funerals">arranging a funeral</Link>, see our funeral guidance. For the Sacrament of the Sick, home Communion visits, vocations, or diaconate enquiries, contact the parish office or clergy team.
                                 </p>
                             </div>
                         </div>

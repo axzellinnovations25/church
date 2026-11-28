@@ -7,7 +7,7 @@ import './ParishCouncilPage.css'
 
 const responsibilities = [
     { icon: 'PM', title: 'Pastoral Mission', content: 'Support the spiritual and practical life of the parish through prayerful consultation with the Parish Priest and the wider community.' },
-    { icon: 'WG', title: 'Working Groups', content: 'Coordinate work across buildings, finance, formation, pastoral care, communications, income generation, community cohesion, and youth ministry.' },
+    { icon: 'WG', title: 'Working Groups', content: 'Coordinate parish work on buildings, finance, formation, communications, and income generation.' },
     { icon: 'LC', title: 'Listening & Communication', content: 'Listen to parishioners, share information clearly, identify pastoral priorities, and help turn agreed plans into practical action.' },
 ]
 
@@ -56,7 +56,7 @@ export default function ParishCouncilPage() {
                         <h2>Community Involvement</h2>
                         <p>We are active members of the North Wales Interfaith Group and the North Wales Multicultural Hub and are supported by the Community Cohesion Team of Wrexham County Borough Council.</p>
                         <p>We are also members of TCC (Together Creating Communities). Our Youth Group is supported by TCC and the EGIN Environmental Trust.</p>
-                        <p>These relationships provide a platform for sharing experiences, interests, and concerns related to life in Wrexham, helping our parish listen, learn, and contribute constructively.</p>
+                        <p>Through these partnerships, we share experiences, interests and concerns about life in Wrexham.</p>
                     </div>
 
                     <div className="community-partner-grid" aria-label="Community organisations working with the Pastoral Parish Council">

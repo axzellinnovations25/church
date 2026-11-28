@@ -75,8 +75,8 @@ export const galleryImages = [
   },
   {
     src: publicAsset('gallery/bc306027-0afa-411b-9e3a-49be6c553f45 Santo Nino.jfif'),
-    title: 'Santo Nino Display',
-    caption: 'A devotional display in the cathedral.',
+    title: 'Santo Niño de Cebu',
+    caption: 'The statue of the Holy Child is especially dear to the Cathedral’s Filipino community.',
   },
 ]
 

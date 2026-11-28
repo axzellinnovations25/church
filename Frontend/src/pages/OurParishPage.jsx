@@ -9,14 +9,20 @@ const parishLifeCards = [
         link: '/about'
     },
     {
+        icon: '♡',
+        title: 'Cathedral Leadership',
+        content: 'Meet the bishop, Cathedral dean and deacons who serve the parish.',
+        link: '/about#leadership'
+    },
+    {
         icon: '🙏',
         title: 'Worship',
-        content: 'Join us for daily Mass, Adoration, and specialized prayer services throughout the year.',
-        link: '/mass-sacraments'
+        content: 'Find Mass, Reconciliation, and prayer times for the Cathedral and the Church of the Holy Family in Coedpoeth.',
+        link: '/mass-times'
     },
     {
         icon: '🤝',
-        title: 'Community',
+        title: 'Parish Groups',
         content: 'We offer support, friendship, and many opportunities to gather in faith and fellowship.',
         link: '/parish-groups'
     },
@@ -24,7 +30,7 @@ const parishLifeCards = [
         icon: '✨',
         title: 'Get Involved',
         content: 'Your talents and time are a gift to our parish. Explore the many ways you can serve the Cathedral.',
-        link: '/contact'
+        link: '/parish-groups/join'
     }
 ]
 
@@ -42,7 +48,7 @@ export default function OurParishPage() {
                 text="Welcome to our parish which consists of the Cathedral Church of Our Lady of Sorrows, known as St Mary's Cathedral, and the Church of the Holy Family, Coedpoeth. The Cathedral is both the mother church of the Diocese of Wrexham and a living parish community serving worship, formation, pastoral care, and outreach."
             />
 
-            <ParishInfoCards cards={parishLifeCards} columns={4} />
+            <ParishInfoCards cards={parishLifeCards} />
 
             <section className="section" style={{ background: '#fcfaf6', textAlign: 'center', padding: '60px 0' }}>
                 <div className="container" style={{ maxWidth: '800px' }}>

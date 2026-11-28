@@ -96,29 +96,6 @@
 }
 
 /* Social */
-.footer-social {
-    display: flex;
-    gap: 8px;
-}
-
-.social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 0.75rem;
-    transition: background var(--transition), color var(--transition);
-}
-
-.social-link:hover {
-    background: var(--gold);
-    color: var(--navy);
-}
-
 /* Bottom bar */
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.1);

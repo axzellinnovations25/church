@@ -27,6 +27,11 @@ export default function PastoralCarePage() {
                     <div style={{ textAlign: 'center' }}>
                         <Link to="/contact?subject=Pastoral Care Request" className="btn-gold">Request Pastoral Care</Link>
                     </div>
+                    <div className="content-card">
+                        <h3>Funerals and Bereavement</h3>
+                        <p>Contact the parish office and your funeral director to begin making arrangements.</p>
+                        <Link to="/funerals" className="btn-outline">How to Arrange a Funeral</Link>
+                    </div>
                 </div>
             </section>
         </div>

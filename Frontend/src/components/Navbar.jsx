@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { queryClient } from '../lib/queryClient'
 import { prefetchPublicDataForPath } from '../lib/publicData'
+import { navItems } from '../lib/siteNavigation'
+import cathedralLogo from '../assets/cathedral-logo.png'
 import './Navbar.css'
 
 function isRouteMatch(pathname, path) {
@@ -23,68 +25,6 @@ function getActiveChild(item, pathname) {
 
     return item.children.find(child => isRouteMatch(pathname, child.path)) || null
 }
-
-const navItems = [
-    { label: 'Home', path: '/' },
-    {
-        label: 'Mass & Sacraments',
-        path: '/mass-sacraments',
-        children: [
-            { label: 'Mass Times', path: '/mass-times' },
-            { label: 'Baptism', path: '/baptism' },
-            { label: 'First Holy Communion', path: '/first-holy-communion' },
-            { label: 'Confirmation', path: '/confirmation' },
-            { label: 'Marriage', path: '/marriage' },
-            { label: 'Reconciliation', path: '/reconciliation' },
-            { label: 'Becoming a Catholic', path: '/becoming-catholic' },
-            { label: 'Prayer & Devotions', path: '/prayer-devotions' },
-        ],
-    },
-    {
-        label: 'Parish',
-        path: '/parish',
-        children: [
-            { label: 'Our Parish', path: '/parish' },
-            { label: 'Pastoral Parish Council', path: '/parish-council' },
-            { label: 'Parish Groups', path: '/parish-groups' },
-            { label: 'Photo Gallery', path: '/gallery' },
-            { label: 'Building Project', path: '/building-project' },
-            { label: 'Fundraising & Income Generation', path: '/fundraising' },
-            { label: 'Policies & Safeguarding', path: '/safeguarding' },
-            { label: 'Pastoral Care', path: '/pastoral-care' },
-            { label: 'Schools Links', path: '/schools' },
-            { label: 'Parking', path: '/parking' },
-            { label: 'Cathedral Hire', path: '/cathedral-hire' },
-        ],
-    },
-    {
-        label: 'News & Events',
-        path: '/news-events',
-        children: [
-            { label: 'News & Events', path: '/news-events' },
-            { label: 'Events Calendar', path: '/events' },
-            { label: 'News & Announcements', path: '/news' },
-            { label: 'Weekly Newsletter', path: '/newsletter' },
-            { label: 'Newsletter Archive', path: '/newsletter-archive' },
-        ],
-    },
-    {
-        label: 'Contact',
-        path: '/contact',
-        children: [
-            { label: 'Contact Us', path: '/contact' },
-            { label: 'Parish Registration', path: '/registration' },
-        ],
-    },
-    {
-        label: 'Links',
-        path: '/links',
-        children: [
-            { label: 'Diocese of Wrexham', path: '/diocese' },
-            { label: 'Useful Links', path: '/links' },
-        ],
-    },
-]
 
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false)
@@ -145,11 +85,7 @@ export default function Navbar() {
             <div className="container navbar-inner">
                 {/* Logo */}
                 <Link to="/" className="navbar-logo" onClick={() => setMobileOpen(false)}>
-                    <span style={{ fontSize: '1.8rem' }}>⛪</span>
-                    <div className="logo-text">
-                        <span className="logo-name">ST MARY'S CATHEDRAL</span>
-                        <span className="logo-sub">WREXHAM</span>
-                    </div>
+                    <img className="navbar-logo-image" src={cathedralLogo} alt="St Mary's Cathedral, Wrexham" />
                 </Link>
 
                 <ul
@@ -157,7 +93,15 @@ export default function Navbar() {
                     onMouseLeave={() => setOpenDropdown(null)}
                 >
                     {navItems.map(item => (
-                        <li key={item.label} className="nav-item">
+                        <li
+                            key={item.label}
+                            className="nav-item"
+                            onBlur={event => {
+                                if (!event.currentTarget.contains(event.relatedTarget)) {
+                                    setOpenDropdown(null)
+                                }
+                            }}
+                        >
                             {item.children ? (
                                 <>
                                     <Link
@@ -167,7 +111,11 @@ export default function Navbar() {
                                             setOpenDropdown(item.label)
                                             prefetch(item.path)
                                         }}
-                                        onFocus={() => prefetch(item.path)}
+                                        onFocus={() => {
+                                            setOpenDropdown(item.label)
+                                            prefetch(item.path)
+                                        }}
+                                        aria-expanded={openDropdown === item.label}
                                     >
                                         {item.label} <span className="dropdown-arrow">▼</span>
                                     </Link>

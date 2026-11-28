@@ -1,0 +1,23 @@
+.site-search-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.site-search-form label {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.site-search-form input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--text-light);
+    border-radius: 6px;
+    font: inherit;
+}

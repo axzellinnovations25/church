@@ -365,6 +365,11 @@
     line-height: 1.5;
 }
 
+.home-search {
+    max-width: 640px;
+    padding-top: 32px;
+}
+
 /* Mass Times */
 .mass-cards {
     margin-bottom: 0;
@@ -944,23 +949,16 @@
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
-.visit-card-icon {
-    font-size: 1.4rem;
-    background: rgba(201, 168, 76, 0.12);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 10px;
-}
-
-.visit-card h4 {
+.visit-card h3 {
     font-size: 0.9rem;
     font-weight: 700;
     color: var(--navy-dark);
     margin-bottom: 6px;
+}
+
+.visit-card a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .visit-card p {
@@ -968,12 +966,6 @@
     color: var(--text-mid);
     line-height: 1.6;
     margin: 0;
-}
-
-.visit-card-btns {
-    margin-top: 12px;
-    display: flex;
-    justify-content: center;
 }
 
 @media (max-width: 1024px) {

@@ -55,11 +55,16 @@ export default function ContactPage() {
     const selectedCategory = categoryOptions.find(option => option.value === contactForm.category)
 
     useEffect(() => {
-        window.scrollTo(0, 0)
-        const subj = searchParams.get('subject')
+        const subject = searchParams.get('subject')
+        const category = searchParams.get('category')
+        const validCategory = categoryOptions.some(option => option.value === category)
 
-        if (subj) {
-            setContactForm(prev => ({ ...prev, subject: subj }))
+        if (subject || validCategory) {
+            setContactForm(prev => ({
+                ...prev,
+                ...(subject ? { subject } : {}),
+                ...(validCategory ? { category, group_id: '' } : {}),
+            }))
         }
     }, [searchParams])
 
@@ -198,7 +203,7 @@ export default function ContactPage() {
                         <div className="contact-map-wrapper">
                             <iframe
                                 title="Map showing St Mary's Cathedral, Wrexham"
-                                src="https://www.google.com/maps?q=St+Mary%27s+Cathedral,+Regent+Street,+Wrexham+LL11+1RB&output=embed"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9593.77907383348!2d-2.9979734910979148!3d53.04831542571766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487ac71ccb8f67b7%3A0x403dee5d7f0b1922!2sSt+Mary%27s+Cathedral!5e0!3m2!1sen!2s!4v1430839807796"
                                 width="100%"
                                 height="100%"
                                 style={{ border: 0 }}
@@ -209,12 +214,9 @@ export default function ContactPage() {
                         </div>
                         <div className="contact-intro-content">
                             <p className="contact-kicker">Parish Office</p>
-                            <h2>Find us in the heart of Wrexham</h2>
+                            <h2>St Mary&apos;s Cathedral, Wrexham</h2>
                             <p className="contact-intro-lead">
-                                Our parish brings together St Mary's Cathedral in Wrexham and the Church of the Holy Family in Coedpoeth.
-                            </p>
-                            <p className="contact-intro-support">
-                                We welcome enquiries about worship, parish life, sacramental preparation, visits, and pastoral support.
+                                Regent Street, Wrexham, LL11 1RB
                             </p>
                             <div className="contact-intro-actions">
                                 <a
@@ -261,11 +263,11 @@ export default function ContactPage() {
                         <span>Follow parish life and news</span>
                         <a href="https://www.facebook.com/wrexhamcathedral/" target="_blank" rel="noopener noreferrer">
                             <span className="contact-social-icon" aria-hidden="true">f</span>
-                            Facebook
+                            Cathedral Facebook
                         </a>
                         <a href="https://www.instagram.com/dioceseofwrexham/" target="_blank" rel="noopener noreferrer">
                             <span className="contact-social-icon contact-social-icon-instagram" aria-hidden="true">IG</span>
-                            Instagram
+                            Diocese Instagram
                         </a>
                     </div>
 
@@ -275,7 +277,7 @@ export default function ContactPage() {
                             <h2>Church of the Holy Family, Coedpoeth</h2>
                             <p>Park Road, Queen's Place, Coedpoeth, Wrexham, LL11 3SE</p>
                             <a
-                                href="https://www.google.com/maps/search/?api=1&query=Holy+Family+Church%2C+Park+Road%2C+Coedpoeth%2C+Wrexham+LL11+3SE"
+                                href="https://www.google.com/maps/search/?api=1&query=53.052453%2C-3.070261"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="contact-directions-link"
@@ -286,7 +288,7 @@ export default function ContactPage() {
                         <div className="contact-map-wrapper contact-map-wrapper-secondary">
                             <iframe
                                 title="Map showing the Church of the Holy Family, Coedpoeth"
-                                src="https://www.google.com/maps?q=Holy+Family+Church,+Park+Road,+Coedpoeth,+Wrexham+LL11+3SE&output=embed"
+                                src="https://www.google.com/maps?q=53.052453,-3.070261&output=embed"
                                 width="100%"
                                 height="100%"
                                 style={{ border: 0 }}
@@ -307,37 +309,12 @@ export default function ContactPage() {
                             <h3>Contact Details</h3>
                             <div className="address-list">
                                 <div className="address-item">
-                                    <span className="address-icon" aria-hidden="true">C</span>
-                                    <div className="address-text">
-                                        <strong>Cathedral Location</strong><br />
-                                        St Mary's Cathedral<br />
-                                        Regent Street, Wrexham<br />
-                                        LL11 1RB, United Kingdom
-                                    </div>
-                                </div>
-                                <div className="address-item">
                                     <span className="address-icon" aria-hidden="true">O</span>
                                     <div className="address-text">
                                         <strong>Parish Office / Mailing</strong><br />
                                         Cathedral House<br />
                                         Regent Street, Wrexham<br />
                                         LL11 1RB
-                                    </div>
-                                </div>
-                                <div className="address-item">
-                                    <span className="address-icon" aria-hidden="true">T</span>
-                                    <div className="address-text">
-                                        <strong>Telephone</strong>
-                                        <a className="address-link" href="tel:01978263943">01978 263943</a>
-                                    </div>
-                                </div>
-                                <div className="address-item">
-                                    <span className="address-icon" aria-hidden="true">@</span>
-                                    <div className="address-text">
-                                        <strong>Email</strong>
-                                        <a className="address-link address-email" href="mailto:secretarywrexhamcathedral@rcdwxm.org.uk">
-                                            secretarywrexhamcathedral@rcdwxm.org.uk
-                                        </a>
                                     </div>
                                 </div>
                                 <div className="address-item">
@@ -351,7 +328,7 @@ export default function ContactPage() {
                             </div>
                         </div>
 
-                        <div className="contact-column contact-form-panel">
+                        <div id="contact-form" className="contact-column contact-form-panel">
                             <div className="contact-form-heading">
                                 <p className="contact-kicker">Send a Message</p>
                                 <h3>How can we help?</h3>

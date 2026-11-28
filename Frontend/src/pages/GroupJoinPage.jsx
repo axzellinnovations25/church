@@ -43,7 +43,7 @@ function normaliseName(value) {
   return String(value || '')
     .toLowerCase()
     .replace(/st\.?\s+vincent\s+de\s+paul\s+society/g, 'svp')
-    .replace(/prayer\s+group/g, 'prayer groups')
+    .replace(/\bprayer\s+groups?\b/g, 'prayer groups')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 }

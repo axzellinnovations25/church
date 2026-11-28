@@ -22,23 +22,14 @@
     flex-shrink: 0;
 }
 
-.logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-}
-
-.logo-name {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--navy);
-}
-
-.logo-sub {
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    color: var(--gold);
+.navbar-logo-image {
+    display: block;
+    width: 146px;
+    height: 58px;
+    object-fit: contain;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: var(--navy-dark);
 }
 
 /* Nav links */

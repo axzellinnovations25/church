@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import './HomePage.css'
 
 import PhotoGallery from '../components/PhotoGallery'
+import SiteSearchForm from '../components/SiteSearchForm'
 import { galleryImages } from '../lib/galleryImages'
 import { publicQueries } from '../lib/publicData'
 import { siteImageUrl } from '../lib/siteImages'
@@ -14,8 +15,8 @@ const heroSlides = [
   {
     image: [siteImageUrl('cathedral-photo.png')],
     label: 'MASS TIMES',
-    title: 'Join Us For Worship',
-    desc: "Find weekday and weekend Mass times at St Mary's Cathedral and the Church of the Holy Family, Coedpoeth.",
+    title: 'Come and Join Us',
+    desc: "Find Mass times at St Mary's Cathedral and the Church of the Holy Family, Coedpoeth.",
     btnText: 'View Mass Times',
     link: '/mass-times',
   },
@@ -183,10 +184,8 @@ export default function HomePage() {
           </div>
           <div className="info-bar-divider"></div>
           <div className="info-bar-item">
-            <span className="info-bar-icon">OK</span>
             <div className="info-bar-text">
-              <h3>100% Welcome</h3>
-              <p>Open To Everyone</p>
+              <h3>Everyone is welcome</h3>
             </div>
           </div>
           <div className="info-bar-divider"></div>
@@ -199,6 +198,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="container home-search">
+        <SiteSearchForm />
+      </div>
 
       <section className="section about-snippet">
         <div className="container about-inner">
@@ -240,7 +243,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <h2 className="section-title">Mass Times</h2>
-          <p className="section-subtitle">Join us for worship</p>
+          <p className="section-subtitle">Check the <Link to="/newsletter">weekly newsletter</Link> for the current schedule.</p>
           <div className="grid-3 mass-cards">
             {groupedMassTimes.length ? (
               groupedMassTimes.map((mass, index) => (
@@ -370,23 +373,18 @@ export default function HomePage() {
           <h2 className="section-title">Visit St Mary's Cathedral</h2>
           <div className="visit-cards-row">
             <div className="visit-card">
-              <div className="visit-card-icon">WX</div>
-              <h4>Address</h4>
-              <p>St Mary's Cathedral<br />Regent Street<br />Wrexham, LL11 1RB</p>
+              <h3>Cathedral Opening Hours</h3>
+              <p>Open daily for private prayer from 9am to 4pm. Check the <Link to="/newsletter">weekly newsletter</Link> for any changes.</p>
             </div>
             <div className="visit-card">
-              <div className="visit-card-icon">Hrs</div>
-              <h4>Office Hours</h4>
-              <p>Tuesday, Wednesday and Friday<br />9:30 AM - 2:30 PM<br />Please email ahead where possible</p>
+              <h3><Link to="/cathedral-visits">Cathedral Visits</Link></h3>
+              <p>Schools, colleges and other groups can arrange a visit through the parish secretary.</p>
             </div>
             <div className="visit-card">
-              <div className="visit-card-icon">Tel</div>
-              <h4>Contact</h4>
-              <p>01978 263943<br />secretarywrexhamcathedral@rcdwxm.org.uk</p>
+              <h3>Parish Secretary</h3>
+              <p>Available Tuesday, Wednesday and Friday, 9.30am to 2.30pm.</p>
+              <Link to="/contact">Contact the parish office</Link>
             </div>
-          </div>
-          <div style={{ textAlign: 'center', marginTop: '28px' }}>
-            <Link to="/contact" className="btn-primary">Get in Touch</Link>
           </div>
         </div>
       </section>

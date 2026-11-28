@@ -319,38 +319,9 @@
     margin-top: 48px;
 }
 
-.newsletter-cta {
-    margin-bottom: 24px;
-}
-
-.newsletter-link-full {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 24px;
-    background: var(--navy);
-    color: #ffffff;
-    border-radius: var(--radius);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all var(--transition);
-    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.15);
-}
-
-.newsletter-link-full:hover {
-    background: var(--gold);
-    color: var(--navy);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(201, 168, 76, 0.25);
-}
-
-.newsletter-link-full span {
-    transition: transform var(--transition);
-}
-
-.newsletter-link-full:hover span {
-    transform: translateX(4px);
+.mass-schedule-section a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 /* Sacraments */

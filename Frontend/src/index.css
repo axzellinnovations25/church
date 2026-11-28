@@ -82,6 +82,10 @@ body {
   padding-top: var(--site-header-height);
 }
 
+.app-main-with-fixed-header [id] {
+  scroll-margin-top: calc(var(--site-header-height) + 16px);
+}
+
 a {
   text-decoration: none;
   color: inherit;
