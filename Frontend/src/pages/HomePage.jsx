@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import './HomePage.css'
@@ -374,7 +374,7 @@ export default function HomePage() {
           <div className="visit-cards-row">
             <div className="visit-card">
               <h3>Cathedral Opening Hours</h3>
-              <p>Open daily for private prayer from 9am to 4pm. Check the <Link to="/newsletter">weekly newsletter</Link> for any changes.</p>
+              <p>Open daily for private prayer from 8.30am to 4.30pm. Check the <Link to="/newsletter">weekly newsletter</Link> for any changes.</p>
             </div>
             <div className="visit-card">
               <h3><Link to="/cathedral-visits">Cathedral Visits</Link></h3>

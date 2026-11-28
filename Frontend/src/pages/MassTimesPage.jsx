@@ -6,7 +6,7 @@ import { publicQueries } from '../lib/publicData'
 import './MassTimesPage.css'
 
 const regularMassTimes = [
-    { id: 'cathedral-sunday-1030', day: 'Sunday', start_time: '10.30am', location: "St Mary's Cathedral" },
+    { id: 'cathedral-sunday-1000', day: 'Sunday', start_time: '10.00am', location: "St Mary's Cathedral" },
     { id: 'cathedral-sunday-1900', day: 'Sunday', start_time: '7.00pm', location: "St Mary's Cathedral" },
     { id: 'coedpoeth-sunday-0900', day: 'Sunday', start_time: '9.00am', location: 'Holy Family Church, Coedpoeth' },
     { id: 'coedpoeth-wednesday-1800', day: 'Wednesday', start_time: '6.00pm', location: 'Holy Family Church, Coedpoeth' },
