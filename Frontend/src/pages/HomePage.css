@@ -366,8 +366,8 @@
 }
 
 .home-search {
-    max-width: 640px;
-    padding-top: 32px;
+    max-width: 720px;
+    padding-top: 40px;
 }
 
 /* Mass Times */
@@ -1015,6 +1015,14 @@
     .quick-links-row {
         grid-template-columns: 1fr 1fr;
     }
+
+    .home-search {
+        padding-top: 28px;
+    }
+
+    .about-snippet {
+        padding-top: 48px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1025,5 +1033,9 @@
 
     .info-bar-grid {
         grid-template-columns: 1fr;
+    }
+
+    .home-search {
+        padding: 24px 16px 0;
     }
 }

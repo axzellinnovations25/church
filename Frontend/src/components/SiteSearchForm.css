@@ -2,22 +2,107 @@
     display: flex;
     align-items: flex-end;
     gap: 12px;
+    padding: 20px 24px;
+    background: linear-gradient(145deg, #ffffff 0%, #fbfaf7 100%);
+    border: 1px solid rgba(30, 58, 95, 0.12);
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(21, 45, 74, 0.06);
 }
 
-.site-search-form label {
+.site-search-field {
     display: grid;
     flex: 1;
     min-width: 0;
-    gap: 6px;
+    gap: 8px;
+}
+
+.site-search-label {
     color: var(--navy);
+    font-size: 0.78rem;
     font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.site-search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.site-search-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    color: var(--text-light);
+    pointer-events: none;
+    transition: color var(--transition);
+}
+
+.site-search-input-wrap:focus-within .site-search-icon {
+    color: var(--navy);
 }
 
 .site-search-form input {
     width: 100%;
-    min-height: 46px;
-    padding: 10px 12px;
-    border: 1px solid var(--text-light);
-    border-radius: 6px;
+    min-height: 48px;
+    padding: 11px 14px 11px 42px;
+    background: var(--white);
+    color: var(--text-dark);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
     font: inherit;
+    font-size: 0.95rem;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.site-search-form input::placeholder {
+    color: var(--text-light);
+}
+
+.site-search-form input:hover {
+    border-color: rgba(30, 58, 95, 0.35);
+}
+
+.site-search-form input:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+.site-search-submit {
+    min-height: 48px;
+    padding: 0 26px;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .site-search-form {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        gap: 12px;
+        border-radius: 14px;
+    }
+
+    .site-search-field,
+    .site-search-input-wrap {
+        width: 100%;
+    }
+
+    .site-search-label {
+        font-size: 0.74rem;
+    }
+
+    .site-search-form input {
+        min-height: 46px;
+        font-size: 1rem;
+    }
+
+    .site-search-submit {
+        width: 100%;
+        min-height: 46px;
+    }
 }
