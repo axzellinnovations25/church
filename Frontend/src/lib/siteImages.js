@@ -1,6 +1,8 @@
-import { getBackendUrl } from './auth'
-
 export function siteImageUrl(path) {
-  const encodedPath = path.split('/').map(encodeURIComponent).join('/')
-  return getBackendUrl(`/api/v1/site-images/${encodedPath}`)
+  const cleanPath = String(path || '').replace(/^\/+/, '')
+  const encodedPath = cleanPath.split('/').map(encodeURIComponent).join('/')
+  const baseUrl = import.meta.env.BASE_URL || '/'
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`
+
+  return `${normalizedBase}${encodedPath}`
 }
