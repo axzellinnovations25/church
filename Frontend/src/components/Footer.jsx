@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import cathedralLogo from '../assets/cathedral-logo.png'
 import './Footer.css'
 
 export default function Footer() {
@@ -8,12 +9,7 @@ export default function Footer() {
                 {/* Col 1: Logo + tagline */}
                 <div className="footer-brand">
                     <Link to="/" className="footer-logo">
-                        <div className="footer-logo-icon">
-                            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
-                                <rect width="28" height="28" rx="4" fill="#c9a84c" />
-                                <path d="M14 4 L14 24 M8 10 L20 10" stroke="#1e3a5f" strokeWidth="2.5" strokeLinecap="round" />
-                            </svg>
-                        </div>
+                        <img className="footer-logo-image" src={cathedralLogo} alt="St Mary's Cathedral, Wrexham" />
                         <div>
                             <div className="footer-logo-name">St Mary's Cathedral</div>
                             <div className="footer-logo-sub">WREXHAM</div>

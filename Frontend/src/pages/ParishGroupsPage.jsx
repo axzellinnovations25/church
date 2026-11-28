@@ -48,7 +48,7 @@ export default function ParishGroupsPage() {
         text="St Mary's Cathedral brings together people of many ages, backgrounds, cultures, and gifts. Whether you want to deepen your faith, support worship, help others, or care for the Cathedral, there is a welcoming way to get involved."
       />
 
-      <section className="section ministry-categories-section">
+      <section id="groups-and-ministries" className="section ministry-categories-section">
         <div className="container">
           <div className="community-section-heading">
             <p className="community-kicker">Ways to take part</p>

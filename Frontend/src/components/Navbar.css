@@ -24,12 +24,34 @@
 
 .navbar-logo-image {
     display: block;
-    width: 146px;
-    height: 58px;
+    width: 52px;
+    height: 52px;
     object-fit: contain;
-    padding: 4px 8px;
-    border-radius: 4px;
-    background: var(--navy-dark);
+    padding: 2px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(30, 58, 95, 0.12);
+    flex-shrink: 0;
+}
+
+.navbar-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.navbar-logo-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.navbar-logo-sub {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--gold-dark, #9e7c24);
 }
 
 /* Nav links */

@@ -200,7 +200,8 @@ export default function ContactPage() {
             <section className="contact-top-section">
                 <div className="container">
                     <div className="contact-hero-grid">
-                        <div className="contact-map-wrapper">
+                        <figure className="contact-map-wrapper contact-cathedral-map">
+                            <figcaption>St Mary&apos;s Cathedral, Wrexham</figcaption>
                             <iframe
                                 title="Map showing St Mary's Cathedral, Wrexham"
                                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9593.77907383348!2d-2.9979734910979148!3d53.04831542571766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487ac71ccb8f67b7%3A0x403dee5d7f0b1922!2sSt+Mary%27s+Cathedral!5e0!3m2!1sen!2s!4v1430839807796"
@@ -211,7 +212,7 @@ export default function ContactPage() {
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
                             ></iframe>
-                        </div>
+                        </figure>
                         <div className="contact-intro-content">
                             <p className="contact-kicker">Parish Office</p>
                             <h2>St Mary&apos;s Cathedral, Wrexham</h2>

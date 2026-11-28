@@ -86,6 +86,10 @@ export default function Navbar() {
                 {/* Logo */}
                 <Link to="/" className="navbar-logo" onClick={() => setMobileOpen(false)}>
                     <img className="navbar-logo-image" src={cathedralLogo} alt="St Mary's Cathedral, Wrexham" />
+                    <span className="navbar-logo-text">
+                        <span className="navbar-logo-name">St Mary&apos;s Cathedral</span>
+                        <span className="navbar-logo-sub">WREXHAM</span>
+                    </span>
                 </Link>
 
                 <ul

@@ -21,6 +21,12 @@ const parishLifeCards = [
         link: '/mass-times'
     },
     {
+        icon: '👥',
+        title: 'Community',
+        content: 'Explore parish ministries in spiritual formation, worship, outreach, and care for the Cathedral.',
+        link: '/parish-groups#groups-and-ministries'
+    },
+    {
         icon: '🤝',
         title: 'Parish Groups',
         content: 'We offer support, friendship, and many opportunities to gather in faith and fellowship.',
